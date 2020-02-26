@@ -84,3 +84,91 @@ mapper.userToUserVo( user );
 8. Optional<Integer> to Optional<Long>
 9. Optional<Integer> to Optional<String>
 10. Optional<User> to Optional<UserVO)  -- automate generate a userToUserVO
+
+## 更复杂的测试案例
+```java
+package demo;
+
+public class OptionalSource {
+
+    int i01;
+    int i02;
+    int i03;
+    int i04;
+
+    Integer i10;
+    Integer i11;
+    Integer i12;
+    Integer i13;
+
+    Optional<Integer> i20;
+    Optional<Integer> i21;
+    Optional<Integer> i22;
+    Optional<Integer> i23;
+
+    Optional<UserVO.AddressVO> a01;
+    UserVO.AddressVO a02;
+    Optional<UserVO.AddressVO> a03;
+    UserVO.AddressVO a04;
+
+    ...getters and setters...
+}
+
+package demo;
+
+import javax.crypto.spec.OAEPParameterSpec;
+import java.util.List;
+import java.util.Optional;
+
+public class User {
+
+    public static class Address {
+        String prov;
+        String city;
+        String area;
+        ......
+    }
+}
+
+```
+2. OptionalDest.java
+```java
+package demo;
+
+public class OptionalDest {
+
+    int i01;
+    Optional<Integer> i02;
+    Optional<Long> i03;
+    Optional<String> i04;
+
+    int i10;
+    Optional<Integer> i11;
+    Optional<Long> i12;
+    Optional<String> i13;
+
+    Optional<Integer> i20;
+    Optional<Long> i21;
+    Optional<String> i22;
+    int i23;
+
+    Optional<User.Address> a01;
+    Optional<User.Address> a02;
+    User.Address a03;
+    User.Address a04;
+    List<User.Address> a10;
+
+    ...getters and setters...
+}
+
+public class UserVO {
+
+    public static class AddressVO {
+        String prov;
+        String city;
+        String area;
+        ......
+    }
+}
+```
+
